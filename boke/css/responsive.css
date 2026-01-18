@@ -1,0 +1,588 @@
+/**
+ * 响应式样式
+ * 适配不同设备尺寸
+ */
+
+/* ============================================
+   平板设备 (max-width: 1024px)
+   ============================================ */
+@media (max-width: 1024px) {
+    :root {
+        --sidebar-width: 250px;
+        --spacing-xxl: 32px;
+    }
+
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+
+    /* 布局调整 */
+    .layout {
+        grid-template-columns: 1fr 250px;
+        gap: var(--spacing-lg);
+    }
+
+    /* 文章卡片 */
+    .post-list {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: var(--spacing-md);
+    }
+
+    .post-card__cover {
+        height: 180px;
+    }
+
+    /* 文章详情 */
+    .post-detail {
+        padding: var(--spacing-xl);
+    }
+
+    .post-detail__title {
+        font-size: var(--font-size-xxl);
+    }
+
+    /* 侧边栏 */
+    .widget {
+        padding: var(--spacing-md);
+    }
+}
+
+/* ============================================
+   小平板/大手机 (max-width: 768px)
+   ============================================ */
+@media (max-width: 768px) {
+    :root {
+        --header-height: 60px;
+        --font-size-xxxl: 28px;
+        --font-size-xxl: 24px;
+        --font-size-xl: 20px;
+        --spacing-xxl: 24px;
+    }
+
+    /* 头部导航 */
+    .header__inner {
+        flex-wrap: wrap;
+    }
+
+    .nav__list {
+        gap: var(--spacing-md);
+    }
+
+    .search {
+        order: 3;
+        flex-basis: 100%;
+        margin-top: var(--spacing-sm);
+    }
+
+    .search__input {
+        width: 100%;
+    }
+
+    .search__input:focus {
+        width: 100%;
+    }
+
+    /* 布局改为单列 */
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .layout__sidebar {
+        position: static;
+        order: 2;
+    }
+
+    /* 文章列表 */
+    .post-list {
+        grid-template-columns: 1fr;
+    }
+
+    .post-card__cover {
+        height: 200px;
+    }
+
+    /* 文章详情 */
+    .post-detail {
+        padding: var(--spacing-lg);
+    }
+
+    .post-detail__title {
+        font-size: var(--font-size-xl);
+    }
+
+    .post-detail__header {
+        padding-bottom: var(--spacing-lg);
+    }
+
+    /* Markdown内容 */
+    .markdown-body h1 {
+        font-size: var(--font-size-xl);
+    }
+
+    .markdown-body h2 {
+        font-size: var(--font-size-lg);
+    }
+
+    .markdown-body pre {
+        padding: var(--spacing-md);
+        font-size: 13px;
+    }
+
+    .markdown-body table {
+        font-size: var(--font-size-sm);
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+        padding: var(--spacing-sm);
+    }
+
+    /* 文章导航 */
+    .post-nav {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .post-nav__item--next {
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    /* 分页 */
+    .pagination {
+        gap: var(--spacing-xs);
+    }
+
+    .pagination__item {
+        min-width: 36px;
+        height: 36px;
+        padding: 0 var(--spacing-sm);
+        font-size: var(--font-size-sm);
+    }
+
+    /* 侧边栏 */
+    .widget {
+        margin-bottom: var(--spacing-md);
+    }
+
+    /* 页脚 */
+    .footer__content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* 关于页面 */
+    .author-card {
+        padding: var(--spacing-lg);
+    }
+
+    .author-card__avatar {
+        width: 120px;
+        height: 120px;
+    }
+
+    /* 归档页面 */
+    .archive-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+    }
+
+    .archive-item__date {
+        width: auto;
+    }
+}
+
+/* ============================================
+   手机设备 (max-width: 480px)
+   ============================================ */
+@media (max-width: 480px) {
+    :root {
+        --font-size-base: 15px;
+        --font-size-xxxl: 24px;
+        --font-size-xxl: 20px;
+        --font-size-xl: 18px;
+        --spacing-lg: 16px;
+        --spacing-xl: 20px;
+        --spacing-xxl: 24px;
+    }
+
+    .container {
+        padding: 0 var(--spacing-sm);
+    }
+
+    /* 头部 */
+    .header__logo .logo {
+        font-size: var(--font-size-lg);
+    }
+
+    .nav__list {
+        gap: var(--spacing-sm);
+    }
+
+    .nav__link {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: var(--font-size-sm);
+    }
+
+    /* 主内容 */
+    .main {
+        padding: var(--spacing-lg) 0;
+    }
+
+    /* 文章卡片 */
+    .post-card {
+        border-radius: var(--radius-md);
+    }
+
+    .post-card__body {
+        padding: var(--spacing-md);
+    }
+
+    .post-card__cover {
+        height: 160px;
+    }
+
+    .post-card__title {
+        font-size: var(--font-size-base);
+    }
+
+    .post-card__summary {
+        font-size: var(--font-size-xs);
+    }
+
+    .post-card__footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+
+    .post-card__stats {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    /* 文章详情 */
+    .post-detail {
+        padding: var(--spacing-md);
+        border-radius: var(--radius-md);
+    }
+
+    .post-detail__header {
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .post-detail__meta {
+        flex-wrap: wrap;
+        font-size: var(--font-size-xs);
+    }
+
+    .post-detail__title {
+        font-size: var(--font-size-lg);
+    }
+
+    .post-detail__info {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+
+    /* Markdown内容 */
+    .markdown-body {
+        font-size: 15px;
+    }
+
+    .markdown-body h1 {
+        font-size: var(--font-size-lg);
+    }
+
+    .markdown-body h2 {
+        font-size: var(--font-size-base);
+    }
+
+    .markdown-body h3 {
+        font-size: var(--font-size-sm);
+    }
+
+    .markdown-body pre {
+        padding: var(--spacing-sm);
+        font-size: 12px;
+        margin: var(--spacing-md) calc(var(--spacing-sm) * -1);
+        border-radius: 0;
+    }
+
+    .markdown-body code {
+        font-size: 0.85em;
+    }
+
+    .markdown-body table {
+        display: block;
+        overflow-x: auto;
+        font-size: var(--font-size-xs);
+    }
+
+    /* 文章标签和统计 */
+    .post-detail__tags {
+        gap: var(--spacing-xs);
+    }
+
+    .tag--large {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: var(--font-size-xs);
+    }
+
+    .post-detail__stats {
+        flex-wrap: wrap;
+    }
+
+    .stat--large {
+        font-size: var(--font-size-xs);
+    }
+
+    /* 文章导航 */
+    .post-nav__item {
+        padding: var(--spacing-md);
+    }
+
+    .post-nav__title {
+        font-size: var(--font-size-sm);
+    }
+
+    /* 分页 */
+    .pagination__item {
+        min-width: 32px;
+        height: 32px;
+    }
+
+    .pagination__item--prev,
+    .pagination__item--next {
+        padding: 0 var(--spacing-sm);
+    }
+
+    /* 侧边栏 */
+    .widget {
+        padding: var(--spacing-md);
+        border-radius: var(--radius-md);
+    }
+
+    .widget__title {
+        font-size: var(--font-size-base);
+    }
+
+    /* 分类页面 */
+    .category-page__header,
+    .archive-page__header {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .category-page__title,
+    .archive-page__title {
+        font-size: var(--font-size-xl);
+    }
+
+    /* 归档页面 */
+    .archive-section {
+        padding: var(--spacing-md);
+    }
+
+    .archive-section__title {
+        font-size: var(--font-size-lg);
+    }
+
+    /* 关于页面 */
+    .author-card {
+        padding: var(--spacing-md);
+    }
+
+    .author-card__avatar {
+        width: 100px;
+        height: 100px;
+    }
+
+    .author-card__name {
+        font-size: var(--font-size-xl);
+    }
+
+    .author-card__nickname {
+        font-size: var(--font-size-base);
+    }
+
+    .author-card__bio {
+        font-size: var(--font-size-sm);
+    }
+
+    .skill-tag {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: var(--font-size-xs);
+    }
+
+    .social-link {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* 返回顶部按钮 */
+    .back-to-top {
+        width: 40px;
+        height: 40px;
+        bottom: var(--spacing-lg);
+        right: var(--spacing-lg);
+    }
+
+    /* Toast提示 */
+    .toast {
+        top: auto;
+        bottom: var(--spacing-lg);
+        right: var(--spacing-sm);
+        left: var(--spacing-sm);
+        max-width: none;
+    }
+
+    /* 错误页面 */
+    .error-page {
+        padding: var(--spacing-xl) var(--spacing-sm);
+    }
+
+    .error-page__title {
+        font-size: 60px;
+    }
+
+    .error-page__message {
+        font-size: var(--font-size-lg);
+    }
+
+    /* 按钮 */
+    .btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: var(--font-size-sm);
+    }
+
+    /* 图片模态框 */
+    .image-modal__content {
+        max-width: 95%;
+        max-height: 95%;
+    }
+
+    .image-modal__close {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* ============================================
+   超小屏幕 (max-width: 360px)
+   ============================================ */
+@media (max-width: 360px) {
+    :root {
+        --font-size-base: 14px;
+    }
+
+    .header__logo .logo {
+        font-size: var(--font-size-base);
+    }
+
+    .post-card__cover {
+        height: 140px;
+    }
+
+    .post-detail__title {
+        font-size: var(--font-size-base);
+    }
+
+    .markdown-body {
+        font-size: 14px;
+    }
+}
+
+/* ============================================
+   横屏模式
+   ============================================ */
+@media (max-height: 500px) and (orientation: landscape) {
+    .main {
+        padding: var(--spacing-lg) 0;
+    }
+
+    .post-card__cover {
+        height: 150px;
+    }
+
+    .back-to-top {
+        bottom: var(--spacing-md);
+        right: var(--spacing-md);
+    }
+}
+
+/* ============================================
+   打印样式
+   ============================================ */
+@media print {
+    .header,
+    .footer,
+    .layout__sidebar,
+    .back-to-top,
+    .post-nav,
+    .search,
+    .pagination {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .main {
+        padding: 0;
+    }
+
+    .post-detail {
+        box-shadow: none;
+        padding: 0;
+    }
+
+    a {
+        color: black;
+        text-decoration: underline;
+    }
+
+    .markdown-body pre {
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+    }
+
+    .markdown-body img {
+        max-width: 100%;
+        page-break-inside: avoid;
+    }
+}
+
+/* ============================================
+   减少动画（用户偏好设置）
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ============================================
+   高对比度模式
+   ============================================ */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #000000;
+        --text-color: #000000;
+        --bg-color: #ffffff;
+    }
+
+    .post-card,
+    .widget,
+    .post-detail {
+        border: 2px solid var(--border-color);
+    }
+}
